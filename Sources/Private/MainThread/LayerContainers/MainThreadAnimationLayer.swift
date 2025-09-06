@@ -14,11 +14,11 @@ import QuartzCore
 ///
 /// This layer holds a single composition container and allows for animation of
 /// the currentFrame property.
-final class MainThreadAnimationLayer: CALayer, RootAnimationLayer {
+open class MainThreadAnimationLayer: CALayer, RootAnimationLayer {
 
   // MARK: Lifecycle
 
-  init(
+  public init(
     animation: LottieAnimation,
     imageProvider: AnimationImageProvider,
     textProvider: AnimationTextProvider,
@@ -95,7 +95,7 @@ final class MainThreadAnimationLayer: CALayer, RootAnimationLayer {
     currentFrame = typedLayer.currentFrame
   }
 
-  required init?(coder _: NSCoder) {
+  public required init?(coder _: NSCoder) {
     fatalError("init(coder:) has not been implemented")
   }
 
@@ -143,9 +143,9 @@ final class MainThreadAnimationLayer: CALayer, RootAnimationLayer {
   // MARK: Internal
 
   /// The animatable Current Frame Property
-  @NSManaged var currentFrame: CGFloat
+  @NSManaged public var currentFrame: CGFloat
 
-  var animationLayers: ContiguousArray<CompositionLayer>
+  public var animationLayers: ContiguousArray<CompositionLayer>
 
   var primaryAnimationKey: AnimationKey {
     .managed
@@ -168,7 +168,7 @@ final class MainThreadAnimationLayer: CALayer, RootAnimationLayer {
     }
   }
 
-  var renderScale: CGFloat = 1 {
+  public var renderScale: CGFloat = 1 {
     didSet {
       animationLayers.forEach({ $0.renderScale = renderScale })
     }
@@ -184,7 +184,7 @@ final class MainThreadAnimationLayer: CALayer, RootAnimationLayer {
     set { layerFontProvider.fontProvider = newValue }
   }
 
-  func reloadImages() {
+  public func reloadImages() {
     layerImageProvider.reloadImages()
   }
 
