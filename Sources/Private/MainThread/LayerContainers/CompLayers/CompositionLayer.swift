@@ -10,7 +10,7 @@ import QuartzCore
 // MARK: - CompositionLayer
 
 /// The base class for a child layer of CompositionContainer
-class CompositionLayer: CALayer, KeypathSearchable {
+open class CompositionLayer: CALayer, KeypathSearchable {
 
   // MARK: Lifecycle
 
@@ -88,7 +88,7 @@ class CompositionLayer: CALayer, KeypathSearchable {
     super.init(layer: layer)
   }
 
-  required init?(coder _: NSCoder) {
+  public required init?(coder _: NSCoder) {
     fatalError("init(coder:) has not been implemented")
   }
 

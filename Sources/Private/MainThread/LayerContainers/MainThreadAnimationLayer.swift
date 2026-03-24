@@ -13,11 +13,11 @@ import QuartzCore
 ///
 /// This layer holds a single composition container and allows for animation of
 /// the currentFrame property.
-final class MainThreadAnimationLayer: CALayer, RootAnimationLayer {
+open class MainThreadAnimationLayer: CALayer, RootAnimationLayer {
 
   // MARK: Lifecycle
 
-  init(
+  public init(
     animation: LottieAnimation,
     imageProvider: AnimationImageProvider,
     textProvider: AnimationKeypathTextProvider,
@@ -100,7 +100,7 @@ final class MainThreadAnimationLayer: CALayer, RootAnimationLayer {
     currentFrame = typedLayer.currentFrame
   }
 
-  required init?(coder _: NSCoder) {
+  public required init?(coder _: NSCoder) {
     fatalError("init(coder:) has not been implemented")
   }
 
@@ -109,7 +109,7 @@ final class MainThreadAnimationLayer: CALayer, RootAnimationLayer {
   var respectAnimationFrameRate = false
 
   /// The animatable Current Frame Property
-  @NSManaged var currentFrame: CGFloat
+  @NSManaged public var currentFrame: CGFloat
 
   /// The parent `LottieAnimationLayer` that manages this layer
   weak var lottieAnimationLayer: LottieAnimationLayer?
@@ -122,7 +122,7 @@ final class MainThreadAnimationLayer: CALayer, RootAnimationLayer {
   ///    except as a workaround to a bug in the main thread rendering engine.
   var forceDisplayUpdateOnEachFrame = false
 
-  var animationLayers: ContiguousArray<CompositionLayer>
+  public var animationLayers: ContiguousArray<CompositionLayer>
 
   var primaryAnimationKey: AnimationKey {
     .managed
@@ -145,7 +145,7 @@ final class MainThreadAnimationLayer: CALayer, RootAnimationLayer {
     }
   }
 
-  var renderScale: CGFloat = 1 {
+  public var renderScale: CGFloat = 1 {
     didSet {
       for animationLayer in animationLayers {
         animationLayer.renderScale = renderScale
@@ -163,14 +163,14 @@ final class MainThreadAnimationLayer: CALayer, RootAnimationLayer {
     set { layerFontProvider.fontProvider = newValue }
   }
 
-  override class func needsDisplay(forKey key: String) -> Bool {
+  open override class func needsDisplay(forKey key: String) -> Bool {
     if key == "currentFrame" {
       return true
     }
     return super.needsDisplay(forKey: key)
   }
 
-  override func action(forKey event: String) -> CAAction? {
+  open override func action(forKey event: String) -> CAAction? {
     if event == "currentFrame" {
       let animation = CABasicAnimation(keyPath: event)
       animation.timingFunction = CAMediaTimingFunction(name: CAMediaTimingFunctionName.linear)
@@ -180,7 +180,7 @@ final class MainThreadAnimationLayer: CALayer, RootAnimationLayer {
     return super.action(forKey: event)
   }
 
-  override func display() {
+  open override func display() {
     guard Thread.isMainThread else { return }
     var newFrame: CGFloat =
       if
@@ -200,7 +200,7 @@ final class MainThreadAnimationLayer: CALayer, RootAnimationLayer {
     }
   }
 
-  func reloadImages() {
+  public func reloadImages() {
     layerImageProvider.reloadImages()
   }
 

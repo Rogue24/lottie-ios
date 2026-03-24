@@ -56,7 +56,8 @@ public final class FilepathImageProvider: AnimationImageProvider {
       return UIImage(contentsOfFile: pathWithDirectory)?.cgImage
     }
 
-    LottieLogger.shared.warn("Could not find image \"\(asset.name)\" in bundle")
+    // JP：注释你，真烦人
+//    LottieLogger.shared.warn("Could not find image \"\(asset.name)\" in bundle")
     return nil
   }
 
